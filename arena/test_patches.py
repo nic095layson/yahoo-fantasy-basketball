@@ -39,7 +39,8 @@ class Patches(unittest.TestCase):
         import patches
         a = fresh(); a.weekly_availability = lambda p: p["x"]     # a stand-in returning the tier it is given
         patches.apply(a, {"avail": [0.95, 0.56]})
-        self.assertEqual([a.weekly_availability(dict(x=v)) for v in (0.80, 0.65, 0.5)], [0.95, 0.56, 0.5])
+        # keyed on the live tiers 0.75 / 0.59 since the owner's 2026-12-15 pick (0.80 / 0.65 before)
+        self.assertEqual([a.weekly_availability(dict(x=v)) for v in (0.75, 0.59, 0.5)], [0.95, 0.56, 0.5])
 
     def test_the_cv_patch_scales_every_category(self):
         import patches

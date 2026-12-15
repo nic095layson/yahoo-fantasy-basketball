@@ -484,13 +484,16 @@ def weekly_availability(p):
     # Owner pick 2026-11-16 ("Fit with a floor", "Band edge: 0.80 / 0.65"): risk 0.75 -> 0.65 and healthy
     # 0.88 -> 0.80, fit to weeks 1-4 of 2026-27 (kit report/fits/fit_week4.json on season/daily: healthy measured
     # 0.779, n 3,694; risk 0.559, n 438) and floored at the edge of the declared band. -mild stays 0.79 (owner).
+    # Owner pick 2026-12-15 ("Re-fit to measured, Monday", D-AV-1): healthy 0.80 -> 0.75 and risk 0.65 -> 0.59, the
+    # measured shares through week 7 (kit fit_week7 on season/daily: healthy 0.754, SE 0.005, n 6,932; risk 0.588,
+    # SE 0.017, n 822), no floor. -mild stays 0.79, now above healthy (an open owner question, kit OPEN.md).
     if tag.endswith("-risk") or tag in ("risk", "inj-risk"):
-        return 0.65
+        return 0.59
     if "recovery" in tag:
         return 0.0
     if "risk" in tag:
-        return 0.65
-    return 0.80
+        return 0.59
+    return 0.75
 
 
 def team_week_model(roster, cv=None):
