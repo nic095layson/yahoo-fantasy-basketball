@@ -38,8 +38,11 @@ FIT = {"PTS": 0.395, "REB": 0.445, "AST": 0.496, "3PTM": 0.717, "ST": 0.945, "BL
 # 8: 16, 9: 4, 10: 163, 11: 69, 12: 0} (the models sha does not move: the shock is drawn in the season, not the model)
 # re-pinned 2026-12-15 for the owner's re-fit (weekly healthy 0.80 -> 0.75, risk 0.65 -> 0.59); before it:
 # champs {1: 80, 2: 24, 3: 73, 4: 35, 5: 37, 6: 86, 7: 13, 8: 24, 9: 10, 10: 147, 11: 71, 12: 0}, models sha 3d65e38a2a74c817
-KNOWN_CHAMPS = {1: 85, 2: 21, 3: 79, 4: 35, 5: 35, 6: 93, 7: 13, 8: 20, 9: 12, 10: 160, 11: 47, 12: 0}
-KNOWN_MODELS_SHA = "3aaeb258fdf9bb1a"
+# re-pinned 2026-12-15 again for the owner's "Set to 0.75, = healthy" (-mild 0.79 -> 0.75; Lillard and Irving are -mild
+# in this state); before it: champs {1: 85, 2: 21, 3: 79, 4: 35, 5: 35, 6: 93, 7: 13, 8: 20, 9: 12, 10: 160, 11: 47, 12: 0},
+# models sha 3aaeb258fdf9bb1a
+KNOWN_CHAMPS = {1: 82, 2: 23, 3: 83, 4: 36, 5: 40, 6: 94, 7: 12, 8: 25, 9: 13, 10: 139, 11: 53, 12: 0}
+KNOWN_MODELS_SHA = "8a23bf81b0e67a47"
 
 
 def rosters():
