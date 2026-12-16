@@ -460,7 +460,17 @@ def run_draft(order, pool_master, rng, param_overrides=None):
 # Season Monte Carlo — weekly H2H categories, fixed 8-team no-bye bracket (E14)
 # --------------------------------------------------------------------------
 
+# The weekly tiers by NAME (owner picks 2026-12-15: "Set to 0.75, = healthy" for -mild, "Re-fit to measured, Monday"
+# for healthy and risk). Two tiers may share a value (healthy and mild do), so everything that groups or patches a
+# tier keys on the name weekly_tier returns, never on the value (kit accuracy rows, fit pool, the sweep's avail patch).
+WEEKLY_TIERS = {"healthy": 0.75, "mild": 0.75, "risk": 0.59, "recovery": 0.0, "out": 0.0}
+
+
 def weekly_availability(p):
+    return WEEKLY_TIERS[weekly_tier(p)]
+
+
+def weekly_tier(p):
     # Leading tag only, risk before recovery (audit 2026-08-09, F16 — mirrors
     # hoops.availability). Substring-matching the whole note made
     # "inj-achilles-risk (recovery on track)" score as a 0.60 recovery tier.
@@ -469,28 +479,32 @@ def weekly_availability(p):
     # excluded, as hoops.availability excludes them, first in the same tier order. Without this
     # branch the tag fell through to the healthy 0.88 (the A-9 attack's pre-registered divergence).
     if tag.startswith("out-"):
-        return 0.0
+        return "out"
     # Owner call 2026-10-13 night: the -mild tier (ranking 0.85) takes the same
     # share of the healthy-to-risk gap here: 0.88 - 0.13 * (0.15 / 0.22) = 0.79
-    # (derived on the pre-2026-11-16 tiers; kept at 0.79 by the owner's 2026-11-16 pick).
+    # (derived on the pre-2026-11-16 tiers; kept at 0.79 by the owner's 2026-11-16 pick; 0.79 -> 0.75, equal to
+    # healthy, by the owner's 2026-12-15 pick "Set to 0.75, = healthy": fit_week7 mild 0.771, SE 0.061, n 48).
     if "mild" in tag:
-        return 0.79
+        return "mild"
     # D-PM-4 recovery (owner "build council's fixes", 2026-10-21): 0.0, the board's exclusion
     # (hoops.availability, owner ruling 2026-07-12), not the superseded 0.60 — real 2025-26
     # recovery players played ~9% of games (LESSONS item 5), and a returnee is re-tagged
     # -risk, so a recovery tag means "not playing now", like an IL slot under D-IS-8.
     if tag.endswith("-recovery"):
-        return 0.0
+        return "recovery"
     # Owner pick 2026-11-16 ("Fit with a floor", "Band edge: 0.80 / 0.65"): risk 0.75 -> 0.65 and healthy
     # 0.88 -> 0.80, fit to weeks 1-4 of 2026-27 (kit report/fits/fit_week4.json on season/daily: healthy measured
     # 0.779, n 3,694; risk 0.559, n 438) and floored at the edge of the declared band. -mild stays 0.79 (owner).
+    # Owner pick 2026-12-15 ("Re-fit to measured, Monday", D-AV-1): healthy 0.80 -> 0.75 and risk 0.65 -> 0.59, the
+    # measured shares through week 7 (kit fit_week7 on season/daily: healthy 0.754, SE 0.005, n 6,932; risk 0.588,
+    # SE 0.017, n 822), no floor. -mild set equal to healthy by the same day's pick (WEEKLY_TIERS).
     if tag.endswith("-risk") or tag in ("risk", "inj-risk"):
-        return 0.65
+        return "risk"
     if "recovery" in tag:
-        return 0.0
+        return "recovery"
     if "risk" in tag:
-        return 0.65
-    return 0.80
+        return "risk"
+    return "healthy"
 
 
 def team_week_model(roster, cv=None):
