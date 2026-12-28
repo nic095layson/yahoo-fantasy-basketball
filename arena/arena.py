@@ -462,8 +462,8 @@ def run_draft(order, pool_master, rng, param_overrides=None):
 
 # The weekly tiers by NAME. healthy and risk since the owner's 2026-12-28 pick ("1", build for Monday 2027-01-04; kit
 # D-AV-2): the share of his club's games a player on an ACTIVE fantasy slot plays, weeks 1-9 of 2026-27 (kit
-# report/accuracy/state_week1-9.json with data/actuals): healthy 0.846 (95% by player 0.807-0.880, n 4,330 club games,
-# 190 players), risk 0.767 (0.709-0.822, n 437, 22). The simulator plays active slots only, an IL player counting zero
+# report/accuracy/state_week1-9.json with data/actuals): healthy 0.846 (95% by player 0.81-0.88, n 4,330 club games,
+# 190 players), risk 0.767 (0.70-0.82, n 437, 22). The simulator plays active slots only, an IL player counting zero
 # (D-IS-8), so this is its group; the 0.75 / 0.59 before it were measured on the whole frozen pool, IL players and free
 # agents included. mild 0.64 stays (2026-12-28, council 4-1): the same measure gives 0.636 (n 55, two players). Two tiers
 # may share a value, as healthy and mild did under the owner's 2026-12-15 pick "Set to 0.75, = healthy", so everything that
