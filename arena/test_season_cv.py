@@ -41,8 +41,10 @@ FIT = {"PTS": 0.395, "REB": 0.445, "AST": 0.496, "3PTM": 0.717, "ST": 0.945, "BL
 # re-pinned 2026-12-15 again for the owner's "Set to 0.75, = healthy" (-mild 0.79 -> 0.75; Lillard and Irving are -mild
 # in this state); before it: champs {1: 85, 2: 21, 3: 79, 4: 35, 5: 35, 6: 93, 7: 13, 8: 20, 9: 12, 10: 160, 11: 47, 12: 0},
 # models sha 3aaeb258fdf9bb1a
-KNOWN_CHAMPS = {1: 82, 2: 23, 3: 83, 4: 36, 5: 40, 6: 94, 7: 12, 8: 25, 9: 13, 10: 139, 11: 53, 12: 0}
-KNOWN_MODELS_SHA = "8a23bf81b0e67a47"
+# re-pinned 2026-12-28 for -mild 0.75 -> 0.64 (council 4-1); patching mild back to 0.75 reproduces the pin before it:
+# champs {1: 82, 2: 23, 3: 83, 4: 36, 5: 40, 6: 94, 7: 12, 8: 25, 9: 13, 10: 139, 11: 53, 12: 0}, models sha 8a23bf81b0e67a47
+KNOWN_CHAMPS = {1: 79, 2: 30, 3: 87, 4: 23, 5: 41, 6: 98, 7: 12, 8: 25, 9: 17, 10: 126, 11: 62, 12: 0}
+KNOWN_MODELS_SHA = "84f7b3997561567d"
 
 
 def rosters():

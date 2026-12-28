@@ -37,8 +37,8 @@ class Patches(unittest.TestCase):
 
     def test_the_availability_patch_remaps_the_two_tiers(self):
         import patches
-        # keyed on the tier NAME since the owner's 2026-12-15 picks (healthy and mild share 0.75): a value key would
-        # move mild with healthy
+        # keyed on the tier NAME since the owner's 2026-12-15 picks, under which healthy and mild shared 0.75: a value
+        # key would have moved mild with healthy
         a = fresh(); a.weekly_tier = lambda p: p["t"]     # a stand-in returning the tier it is given
         patches.apply(a, {"avail": [0.95, 0.56]})
         self.assertEqual([a.weekly_availability(dict(t=t)) for t in ("healthy", "risk", "mild", "out", "recovery")],
@@ -50,9 +50,15 @@ class Patches(unittest.TestCase):
         patches.apply(a, {"avail": [0.80, 0.65, 0.79]})
         self.assertEqual([a.weekly_availability(dict(t=t)) for t in ("healthy", "risk", "mild")], [0.80, 0.65, 0.79])
 
+    def test_mild_sits_between_healthy_and_risk_by_the_october_rule(self):
+        # owner rule 2026-10-13: mild takes the ranking tier's share, 0.15 / 0.22, of the healthy-to-risk gap
+        t = fresh().WEEKLY_TIERS
+        self.assertEqual(t["mild"], round(t["healthy"] - (t["healthy"] - t["risk"]) * (0.15 / 0.22), 2))
+        self.assertTrue(t["risk"] < t["mild"] < t["healthy"])
+
     def test_the_engine_names_each_tier(self):
         a = fresh()
-        self.assertEqual(a.WEEKLY_TIERS, {"healthy": 0.75, "mild": 0.75, "risk": 0.59, "recovery": 0.0, "out": 0.0})
+        self.assertEqual(a.WEEKLY_TIERS, {"healthy": 0.75, "mild": 0.64, "risk": 0.59, "recovery": 0.0, "out": 0.0})
         for note, t in (("", "healthy"), ("inj-acl-mild", "mild"), ("inj-knee-risk", "risk"),
                         ("inj-achilles-risk (recovery on track)", "risk"), ("inj-acl-recovery", "recovery"),
                         ("out-season", "out")):

@@ -3,8 +3,8 @@ simulator (arena/mocks/league_sim.py --patch). One module so the two cannot drif
 real-schedule re-measurement"); the four kinds are the sweep's, moved here verbatim:
 
   const  {NAME: value}   set arena.NAME (an unknown name is an error)
-  avail  [healthy, risk(, mild)] the weekly tiers by name (arena.weekly_tier) replaced; mild only when given, since
-         healthy and mild share 0.75 from 2026-12-28 (0.80 / 0.65 / 0.79 before, 0.88 / 0.75 / 0.79 before 2026-11-16)
+  avail  [healthy, risk(, mild)] the weekly tiers by name (arena.weekly_tier) replaced; mild only when given
+         (live 0.75 / 0.59 / 0.64 from 2026-12-28; 0.80 / 0.65 / 0.79 before, 0.88 / 0.75 / 0.79 before 2026-11-16)
   cv     factor          every category of arena.SEASON_CV scaled
   games  value           the 3.5 games/week literal inside team_week_model replaced (no literal found is an error)
 
@@ -18,8 +18,8 @@ def apply(arena, patch):
             raise AttributeError(f"patch names arena.{k}, which the live engine does not have")
         setattr(arena, k, v)
     if "avail" in patch:
-        # keyed by the tier NAME (healthy and mild share 0.75 since the owner's 2026-12-15 pick, so a value key would
-        # move mild with healthy); an unknown tier name is an error, never a silent no-op in the kit sweep
+        # keyed by the tier NAME, never the value (two tiers may share one, as healthy and mild did at 0.75 under the
+        # owner's 2026-12-15 pick); an unknown tier name is an error, never a silent no-op in the kit sweep
         tiers = dict(arena.WEEKLY_TIERS)
         tiers["healthy"], tiers["risk"] = patch["avail"][:2]
         if len(patch["avail"]) > 2:
