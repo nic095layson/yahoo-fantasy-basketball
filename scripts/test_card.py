@@ -76,7 +76,9 @@ MILD_TAGS = ["inj-acl-risk-mild (owner 10/13)", "inj-risk-mild; owner call", "in
 # healthy 0.754, SE 0.005, n 6,932; risk 0.588, SE 0.017, n 822).
 # 2026-12-28 (council 4-1 on the owner's word "Proceed with their decisions"): -mild 0.64, October's share of the
 # re-fitted gap, 0.75 - 0.16 * (0.15 / 0.22); it replaces the owner's 2026-12-15 pick of 0.75, which was never on main.
-MILD_WANT = [(0.85, 0.64), (0.85, 0.64), (0.78, 0.59), (1.0, 0.75), (0.78, 0.59), (0.0, 0.0), (0.0, 0.0),
+# Owner 2026-12-28 ("1", build for Monday 2027-01-04, kit D-AV-2): healthy 0.75 -> 0.85 and risk 0.59 -> 0.77, the shares
+# of players on ACTIVE roster slots, weeks 1-9 (0.846, n 4,330; 0.767, n 437); -mild stays 0.64 (0.636, n 55, two players).
+MILD_WANT = [(0.85, 0.64), (0.85, 0.64), (0.78, 0.77), (1.0, 0.85), (0.78, 0.77), (0.0, 0.0), (0.0, 0.0),
              (0.0, 0.0), (0.0, 0.0)]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -769,7 +771,7 @@ process.stdout.write(JSON.stringify(out));
     av_ = [_arena.weekly_availability({"note": t}) for t in MILD_TAGS]
     case("MILD hoops.availability: -mild 0.85, risk 0.78, healthy 1.0, prose ignored",
          hv == [w[0] for w in MILD_WANT], f"got {hv}")
-    case("MILD arena.weekly_availability: -mild 0.64, risk 0.59, healthy 0.75, prose ignored",
+    case("MILD arena.weekly_availability: -mild 0.64, risk 0.77, healthy 0.85, prose ignored",
          av_ == [w[1] for w in MILD_WANT], f"got {av_}")
     case("MILD page weeklyAvail is the exact twin of arena.weekly_availability",
          js.get("wavail") == [w[1] for w in MILD_WANT], f"got {js.get('wavail')}")

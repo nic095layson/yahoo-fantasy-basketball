@@ -1340,16 +1340,19 @@ function weeklyAvail(p) {
      share of the healthy-to-risk gap: 0.88 - 0.13 * (0.15 / 0.22) = 0.79
      (derived on the pre-2026-11-16 tiers; kept at 0.79 by the owner's 2026-11-16 pick). */
   /* 0.79 -> 0.64 (2026-12-28, council 4-1): the same share of the re-fitted gap, 0.75 - 0.16 * (0.15 / 0.22); kit
-     fit_week9 mild 0.613, n 62. Replaces the owner's 2026-12-15 pick of 0.75, which was never on main. */
+     fit_week9 mild 0.613, n 62. Replaces the owner's 2026-12-15 pick of 0.75, which was never on main. 2027-01-04: stays
+     0.64, its own share on active slots (0.636, n 55; kit D-AV-2). */
   if (tag.includes("mild")) return 0.64;
   /* D-PM-4 recovery (2026-10-21): 0.0, the board's exclusion, not the superseded 0.60. */
   if (tag.endsWith("-recovery")) return 0.0;
   /* Owner pick 2026-11-16 ("Fit with a floor"): risk 0.75 -> 0.65, healthy 0.88 -> 0.80 (kit fit_week4.json); -mild stays 0.79. */
   /* Owner pick 2026-12-15 ("Re-fit to measured, Monday"): healthy 0.80 -> 0.75, risk 0.65 -> 0.59 (kit fit_week7). */
-  if (tag.endsWith("-risk") || tag === "risk" || tag === "inj-risk") return 0.59;
+  /* Owner pick 2026-12-28 ("1", for Monday 2027-01-04; kit D-AV-2): healthy 0.75 -> 0.85, risk 0.59 -> 0.77, the shares of
+     players on active roster slots, weeks 1-9 (0.846, n 4,330; 0.767, n 437), the group the simulator plays. */
+  if (tag.endsWith("-risk") || tag === "risk" || tag === "inj-risk") return 0.77;
   if (tag.includes("recovery")) return 0.0;
-  if (tag.includes("risk")) return 0.59;
-  return 0.75;
+  if (tag.includes("risk")) return 0.77;
+  return 0.85;
 }
 /* Instrument v2 (2026-08-05): daily-fill start rates. Yahoo lineups are set
    DAILY — every started game counts 100%, bench games count 0, and a bench
