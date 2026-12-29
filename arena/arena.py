@@ -462,14 +462,15 @@ def run_draft(order, pool_master, rng, param_overrides=None):
 
 # The weekly tiers by NAME. healthy and risk since the owner's 2026-12-28 pick ("1", build for Monday 2027-01-04; kit
 # D-AV-2): the share of his club's games a player on an ACTIVE fantasy slot plays, weeks 1-9 of 2026-27 (kit
-# report/accuracy/state_week1-9.json with data/actuals): healthy 0.846 (95% by player 0.81-0.88, n 4,330 club games,
-# 190 players), risk 0.767 (0.70-0.82, n 437, 22). The simulator plays active slots only, an IL player counting zero
+# report/accuracy/state_week1-9.json with data/actuals): healthy 0.894 (95% by player 0.87-0.91, n 4,330 club games,
+# 190 players), risk 0.783 (0.73-0.83, n 437, 22). The simulator plays active slots only, an IL player counting zero
 # (D-IS-8), so this is its group; the 0.75 / 0.59 before it were measured on the whole frozen pool, IL players and free
-# agents included. mild 0.64 stays (2026-12-28, council 4-1): the same measure gives 0.636 (n 55, two players). Two tiers
+# agents included, and counted the twelve players the box pull spells another way as never playing (0.777 / 0.607 when
+# they are counted). mild 0.64 stays (2026-12-28, council 4-1): the same measure gives 0.636 (n 55, two players). Two tiers
 # may share a value, as healthy and mild did under the owner's 2026-12-15 pick "Set to 0.75, = healthy", so everything that
 # groups or patches a tier keys on the name weekly_tier returns, never on the value (kit accuracy rows, fit pool, the
 # sweep's avail patch).
-WEEKLY_TIERS = {"healthy": 0.85, "mild": 0.64, "risk": 0.77, "recovery": 0.0, "out": 0.0}
+WEEKLY_TIERS = {"healthy": 0.89, "mild": 0.64, "risk": 0.78, "recovery": 0.0, "out": 0.0}
 
 
 def weekly_availability(p):
@@ -493,7 +494,7 @@ def weekly_tier(p):
     # value was never on main). 2026-12-28 (council 4-1): the same share of the re-fitted gap, 0.75 - 0.16 * (0.15 / 0.22)
     # = 0.64; kit fit_week9 on season/daily measured mild at 0.613 (SE 0.062, n 62).
     # 2027-01-04 (kit D-AV-2): healthy and risk move to the active-slot shares, on which October's share of the gap would
-    # give 0.80; mild keeps 0.64, its own measured share on active slots (0.636, n 55).
+    # give 0.82; mild keeps 0.64, its own measured share on active slots (0.636, n 55).
     if "mild" in tag:
         return "mild"
     # D-PM-4 recovery (owner "build council's fixes", 2026-10-21): 0.0, the board's exclusion
@@ -508,7 +509,7 @@ def weekly_tier(p):
     # Owner pick 2026-12-15 ("Re-fit to measured, Monday", D-AV-1): healthy 0.80 -> 0.75 and risk 0.65 -> 0.59, the
     # measured shares through week 7 (kit fit_week7 on season/daily: healthy 0.754, SE 0.005, n 6,932; risk 0.588,
     # SE 0.017, n 822), no floor. Those two shares were the whole frozen pool's; since 2027-01-04 both are the active
-    # slots' (WEEKLY_TIERS: healthy 0.75 -> 0.85, risk 0.59 -> 0.77). -mild is set there too (0.64 from 2026-12-28).
+    # slots' (WEEKLY_TIERS: healthy 0.75 -> 0.89, risk 0.59 -> 0.78). -mild is set there too (0.64 from 2026-12-28).
     if tag.endswith("-risk") or tag in ("risk", "inj-risk"):
         return "risk"
     if "recovery" in tag:

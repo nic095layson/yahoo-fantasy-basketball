@@ -4,7 +4,7 @@ real-schedule re-measurement"); the four kinds are the sweep's, moved here verba
 
   const  {NAME: value}   set arena.NAME (an unknown name is an error)
   avail  [healthy, risk(, mild)] the weekly tiers by name (arena.weekly_tier) replaced; mild only when given
-         (live 0.85 / 0.77 / 0.64 from 2027-01-04; 0.75 / 0.59 / 0.64 from 2026-12-28, 0.80 / 0.65 / 0.79 from
+         (live 0.89 / 0.78 / 0.64 from 2027-01-04; 0.75 / 0.59 / 0.64 from 2026-12-28, 0.80 / 0.65 / 0.79 from
          2026-11-16, 0.88 / 0.75 / 0.79 before)
   cv     factor          every category of arena.SEASON_CV scaled
   games  value           the 3.5 games/week literal inside team_week_model replaced (no literal found is an error)
