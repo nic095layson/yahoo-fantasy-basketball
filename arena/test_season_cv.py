@@ -43,8 +43,11 @@ FIT = {"PTS": 0.395, "REB": 0.445, "AST": 0.496, "3PTM": 0.717, "ST": 0.945, "BL
 # models sha 3aaeb258fdf9bb1a
 # re-pinned 2026-12-28 for -mild 0.75 -> 0.64 (council 4-1); patching mild back to 0.75 reproduces the pin before it:
 # champs {1: 82, 2: 23, 3: 83, 4: 36, 5: 40, 6: 94, 7: 12, 8: 25, 9: 13, 10: 139, 11: 53, 12: 0}, models sha 8a23bf81b0e67a47
-KNOWN_CHAMPS = {1: 79, 2: 30, 3: 87, 4: 23, 5: 41, 6: 98, 7: 12, 8: 25, 9: 17, 10: 126, 11: 62, 12: 0}
-KNOWN_MODELS_SHA = "84f7b3997561567d"
+# re-pinned 2026-12-28 (for 2027-01-04) for the active-slot availability shares (healthy 0.75 -> 0.89, risk 0.59 -> 0.78; kit
+# D-AV-2); patching back to 0.75 / 0.59 / 0.64 reproduces the pin before it: champs {1: 79, 2: 30, 3: 87, 4: 23, 5: 41, 6: 98,
+# 7: 12, 8: 25, 9: 17, 10: 126, 11: 62, 12: 0}, models sha 84f7b3997561567d
+KNOWN_CHAMPS = {1: 101, 2: 17, 3: 77, 4: 19, 5: 38, 6: 101, 7: 22, 8: 38, 9: 8, 10: 113, 11: 63, 12: 3}
+KNOWN_MODELS_SHA = "97e6c202d2ef915d"
 
 
 def rosters():
