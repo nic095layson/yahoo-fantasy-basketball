@@ -321,8 +321,8 @@ if (inp.veto && inp.veto.length) {
   const ranks87 = api.categoryRanks(st99, api.PLAYERS).ranks;
   const ownerSlot53 = s53.slot;
   const rawS = api.rankCard(api.decwScores(pool, mine, opp)).slice(0, 5).map(x => +x.ds.toFixed(5));
-  const ownS = api.rankCard(api.decwScores(pool.filter(p => !V.has(p.n)), mine, opp)).slice(0, 5).map(x => +x.ds.toFixed(5));
-  out.veto = { raw5: raw.slice(0, 5), own5: own.slice(0, 5), rawMinusVeto5: raw.filter(nm => !V.has(nm)).slice(0, 5), rawS, ownS,
+  const ownS = api.rankCard(api.decwScores(pool.filter(p => !V.has(p.n)), mine, opp)).slice(0, 6).map(x => +x.ds.toFixed(5));
+  out.veto = { raw5: raw.slice(0, 5), own6: own.slice(0, 6), rawMinusVeto6: raw.filter(nm => !V.has(nm)).slice(0, 6), rawS, ownS,
                poolN: pool.length, ownN: pool.filter(p => !V.has(p.n)).length, vetoAvail: pool.filter(p => V.has(p.n)).length,
                holder: holder ? +holder[0] : null, ownerSlot53, ranksCats: Object.keys(ranks87 || {}).length };
 }
@@ -596,17 +596,23 @@ process.stdout.write(JSON.stringify(out));
     # in the owner pool and swap 4th/5th. That is a near-tie moving with the frame, not a veto defect: the five names are
     # the same, no vetoed name appears, and the order may differ only by adjacent swaps whose blend scores are within
     # 0.001 (measured 2026-10-13: arena/results/test_card_scan_2026-10-13_v61/vetodbg_v61.json).
-    def near_tie_order(own, want, own_s):
-        if own == want: return True
-        if sorted(own) != sorted(want) or len(own) != len(own_s): return False
+    # 2026-12-29 (tiers 0.89 / 0.78 / 0.64): VJ Edgecombe and Paul George tie at 0.96667 in the full pool and at 0.96850 in the
+    # owner pool and swap 5th/6th, a tie the five names alone cannot show. So the check reads six and grades five.
+    def near_tie_order(own, want, own_s, n=5):
+        if not (len(own) == len(want) == len(own_s) > n): return False
         i = 0
-        while i < len(own):
+        while i < n:
             if own[i] == want[i]: i += 1; continue
-            if i + 1 < len(own) and own[i] == want[i + 1] and own[i + 1] == want[i] and abs(own_s[i] - own_s[i + 1]) < 0.001: i += 2; continue
+            if own[i] == want[i + 1] and own[i + 1] == want[i] and abs(own_s[i] - own_s[i + 1]) < 0.001: i += 2; continue
             return False
         return True
+    six, tied, apart = list("abcdef"), [.9, .8, .7, .6, .5, .5], [.9, .8, .7, .6, .5, .4]
+    case("VETO near-tie rule: a tied 5th/6th may swap; an untied swap, another name or a short list fails",
+         near_tie_order(six, six, apart) and near_tie_order(list("abcdfe"), six, tied) and not near_tie_order(list("abcdfe"), six, apart)
+         and not near_tie_order(list("abcdxe"), six, tied) and not near_tie_order(list("bacdef"), six, apart) and not near_tie_order(six[:5], six[:5], tied[:5]),
+         "near_tie_order")
     case("VETO mock 51 #63: the owner card is the unfiltered card minus the veto list (adjacent near-ties within 0.001 may swap), and never names a vetoed player",
-         bool(vt) and near_tie_order(vt["own5"], vt["rawMinusVeto5"], vt.get("ownS") or []) and not any(nm in (veto or []) for nm in vt["own5"]),
+         bool(vt) and near_tie_order(vt["own6"], vt["rawMinusVeto6"], vt.get("ownS") or []) and not any(nm in (veto or []) for nm in vt["own6"]),
          f"got {vt}")
     case("VETO the owner pool is exactly the available pool minus the available vetoed names",
          bool(vt) and vt["ownN"] == vt["poolN"] - vt["vetoAvail"] and vt["vetoAvail"] >= 1, f"got {vt}")
